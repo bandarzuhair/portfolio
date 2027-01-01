@@ -1,0 +1,1201 @@
+/*
+ * bandar-zuhair.com
+ * The look comes from carbon-copy office forms: white, yellow and pink sheets, printed in blue.
+ * Right-to-left works by itself, because every side is written as "inline" or "block".
+ */
+
+@font-face {
+  font-family: Archivo;
+  src: url("fonts/archivo.woff2") format("woff2");
+  font-weight: 400 750;
+  font-stretch: 85% 100%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Alexandria;
+  src: url("fonts/alexandria-arabic.woff2") format("woff2");
+  font-weight: 400 750;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+:root {
+  --ink: #14249c;
+  --ink-deep: #0e1a75;
+  --text: #1d2352;
+  --white: #fff;
+  --yellow: #ffe873;
+  --pink: #ffc2cf;
+  --red: #c8102e;
+
+  --rule: 1.5px solid var(--ink);
+  --side: clamp(20px, 4.6vw, 64px);
+  --wide: 1240px;
+  --gap: clamp(72px, 9vw, 128px);
+  --title: 88%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Parts that need JavaScript stay away until site.js shows them. */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-block-start: 24px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--white);
+  color: var(--text);
+  font: 400 1.0625rem/1.6 Archivo, "Segoe UI", Arial, sans-serif;
+  overflow-wrap: break-word;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1.5px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.blue :focus-visible {
+  outline-color: var(--yellow);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--ink);
+  font-weight: 680;
+  font-stretch: var(--title);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 1.35rem + 4.1vw, 3.75rem);
+  letter-spacing: -0.02em;
+  line-height: 1.03;
+}
+
+h2 {
+  font-size: clamp(2rem, 1.35rem + 2.5vw, 3rem);
+  letter-spacing: -0.018em;
+  line-height: 1.07;
+}
+
+h3 {
+  font-size: 1.375rem;
+  letter-spacing: -0.008em;
+  line-height: 1.2;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--side), var(--wide));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--gap);
+}
+
+.intro {
+  max-width: 62ch;
+  margin-block-start: 18px;
+  font-size: 1.125rem;
+}
+
+.blue {
+  background: var(--ink);
+  color: #e9ecff;
+}
+
+.blue :is(h1, h2) {
+  color: var(--white);
+}
+
+.yellow {
+  background: var(--yellow);
+}
+
+.pink {
+  background: var(--pink);
+}
+
+.skip {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 10;
+  padding: 12px 18px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 600;
+  translate: 0 -110%;
+}
+
+.skip:focus {
+  translate: 0 0;
+}
+
+/* Buttons and links */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 12px 24px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 620;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  text-decoration: underline;
+}
+
+.button.main {
+  border-color: var(--yellow);
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block-start: 32px;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 620;
+}
+
+.more:hover,
+.top a:hover {
+  text-decoration-thickness: 3px;
+}
+
+/* A sheet torn off a form book leaves a row of half holes along its top edge. */
+
+.sheet {
+  --hole: 4.5px;
+  background: var(--white);
+  color: var(--text);
+  -webkit-mask: radial-gradient(circle at 50% 0, #0000 var(--hole), #000 calc(var(--hole) + 0.6px)) 50% 0 / 16px 100%;
+  mask: radial-gradient(circle at 50% 0, #0000 var(--hole), #000 calc(var(--hole) + 0.6px)) 50% 0 / 16px 100%;
+}
+
+/* Top of the page */
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 8px 28px;
+  padding-block: 18px;
+}
+
+.top a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--white);
+  font-weight: 560;
+  text-decoration-color: transparent;
+}
+
+.top a:hover {
+  text-decoration-color: currentColor;
+}
+
+.top .name {
+  gap: 12px;
+  margin-inline-end: auto;
+  font-size: 1.1875rem;
+  font-weight: 680;
+  font-stretch: 92%;
+  text-decoration: none;
+}
+
+.top .name svg {
+  width: 32px;
+  height: 32px;
+}
+
+.top nav {
+  display: none;
+  gap: 28px;
+}
+
+@media (min-width: 860px) {
+  .top nav {
+    display: flex;
+  }
+}
+
+/* First screen: a message turns into an invoice */
+
+.hero {
+  display: grid;
+  gap: 56px;
+  padding-block: 28px 72px;
+}
+
+.hero .intro {
+  margin-block-start: 24px;
+  font-size: 1.1875rem;
+}
+
+.hero .who {
+  max-width: 44ch;
+  margin-block-start: 28px;
+  font-size: 1rem;
+  color: #c9d0ff;
+}
+
+@media (min-width: 1000px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, clamp(440px, 46vw, 580px));
+    align-items: center;
+    gap: clamp(40px, 5.5vw, 88px);
+    padding-block: 20px 88px;
+  }
+
+  h1 {
+    font-size: clamp(2.75rem, 4.17vw, 3.75rem);
+  }
+}
+
+.case {
+  min-width: 0;
+}
+
+.message {
+  position: relative;
+  z-index: 1;
+  max-width: 440px;
+  padding: 14px 18px 16px;
+  border: var(--rule);
+  border-radius: 3px 16px 16px;
+  background: var(--white);
+  color: var(--text);
+  line-height: 1.65;
+}
+
+[dir="rtl"] .message {
+  border-radius: 16px 3px 16px 16px;
+}
+
+.message .from {
+  color: var(--ink);
+  font-size: 0.875rem;
+}
+
+mark {
+  padding-inline: 1px;
+  margin-inline: -1px;
+  background: linear-gradient(var(--yellow) 0 0) 0 0 / 100% 100% no-repeat;
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+[dir="rtl"] mark {
+  background-position: 100% 0;
+}
+
+.stack {
+  --step: 14px;
+  position: relative;
+  margin-block: -26px calc(2 * var(--step));
+  margin-inline: 24px calc(2 * var(--step));
+}
+
+.stack > .copy {
+  position: absolute;
+  inset: 0;
+}
+
+.copy.second {
+  background: var(--yellow);
+  translate: var(--step) var(--step);
+}
+
+.copy.third {
+  background: var(--pink);
+  translate: calc(2 * var(--step)) calc(2 * var(--step));
+}
+
+[dir="rtl"] .copy.second {
+  translate: calc(-1 * var(--step)) var(--step);
+}
+
+[dir="rtl"] .copy.third {
+  translate: calc(-2 * var(--step)) calc(2 * var(--step));
+}
+
+.form {
+  position: relative;
+  padding: 48px 20px 22px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.form-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 16px;
+  font-size: 1.5rem;
+  font-weight: 680;
+  font-stretch: var(--title);
+  line-height: 1.3;
+}
+
+.form-title span {
+  color: var(--red);
+  font-size: 1.0625rem;
+  font-weight: 560;
+  font-stretch: 100%;
+}
+
+.boxes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-block: 12px 10px;
+  border: var(--rule);
+}
+
+.boxes > div {
+  padding: 7px 12px 9px;
+  border-block-start: var(--rule);
+}
+
+.boxes > div:nth-child(-n + 2) {
+  border-block-start: 0;
+}
+
+.boxes > div:nth-child(even) {
+  border-inline-start: var(--rule);
+}
+
+dt {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.boxes > div.wide {
+  grid-column: 1 / -1;
+  border-inline-start: 0;
+}
+
+.boxes dd {
+  color: var(--text);
+  font-weight: 620;
+  line-height: 1.35;
+}
+
+.lines {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.lines th,
+.lines td {
+  padding-block: 7px;
+  border-block-end: 1px solid #b9c0ee;
+  font-weight: 400;
+  text-align: start;
+  vertical-align: baseline;
+}
+
+.lines td:nth-child(n + 2) {
+  padding-inline-start: 10px;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.lines .total > * {
+  padding-block: 11px 4px;
+  border: 0;
+  border-block-start: var(--rule);
+  color: var(--ink);
+  font-size: 1.3125rem;
+  font-weight: 700;
+  font-stretch: 92%;
+}
+
+.lines .deposit > * {
+  padding-block: 0;
+  border: 0;
+}
+
+.case figcaption {
+  max-width: 54ch;
+  margin-block-start: 50px;
+  margin-inline-start: 24px;
+  color: #c9d0ff;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* On a phone the message covers the torn edges completely. Otherwise one hole peeks out like a stain. */
+@media (max-width: 559px) {
+  .case .stack {
+    margin-block-start: -52px;
+  }
+
+  .case .form {
+    padding-block-start: 74px;
+  }
+}
+
+@media (max-width: 389px) {
+  .lines {
+    font-size: 0.875rem;
+  }
+
+  .lines td:nth-child(n + 2) {
+    padding-inline-start: 8px;
+  }
+}
+
+@media (max-width: 359px) {
+  .stack {
+    --step: 10px;
+    margin-inline-start: 8px;
+  }
+
+  .form {
+    padding-inline: 16px;
+  }
+
+  .lines {
+    font-size: 0.8125rem;
+  }
+}
+
+@media (min-width: 560px) {
+  .stack {
+    --step: 20px;
+    margin-inline-start: 64px;
+  }
+
+  .form {
+    padding: 56px 32px 28px;
+  }
+
+  .case figcaption {
+    margin-inline-start: 64px;
+  }
+}
+
+/* The message is read, the form fills in, the copies slide out. It all happens once. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .case mark {
+    animation: sweep 0.3s both ease-out;
+    animation-delay: calc(0.5s + var(--n, 0) * 0.24s);
+  }
+
+  .boxes mark,
+  .lines tr {
+    animation: write 0.3s both ease-out;
+    animation-delay: calc(0.66s + var(--n, 0) * 0.24s);
+  }
+
+  .lines mark {
+    animation: none;
+  }
+
+  .copy {
+    animation: slide 0.5s both cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation-delay: 2.9s;
+  }
+}
+
+@keyframes sweep {
+  from {
+    background-size: 0 100%;
+  }
+}
+
+@keyframes write {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes slide {
+  from {
+    translate: 0 0;
+  }
+}
+
+/* The working demo */
+
+.tries {
+  display: grid;
+  margin-block-start: 40px;
+  border: var(--rule);
+}
+
+.tries a {
+  display: block;
+  padding: 16px 20px 18px;
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.45;
+  text-decoration: none;
+}
+
+.tries li + li {
+  border-block-start: var(--rule);
+}
+
+.tries b {
+  display: block;
+  margin-block-end: 2px;
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+}
+
+.tries a:hover b {
+  text-decoration-thickness: 3px;
+}
+
+.tries a[aria-current] {
+  background: var(--yellow);
+}
+
+.tries a:focus-visible {
+  outline-offset: -4px;
+}
+
+.screen {
+  position: relative;
+  display: none;
+  overflow: hidden;
+  border: var(--rule);
+  border-block-start: 0;
+  background: #073c42;
+}
+
+.screen iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--white);
+}
+
+.screen .open {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.screen .bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  padding: 16px 20px;
+  background: var(--ink);
+}
+
+.screen .open:hover .button {
+  text-decoration: underline;
+}
+
+.demo-notes {
+  display: grid;
+  gap: 8px 48px;
+  margin-block-start: 22px;
+}
+
+.demo-notes p {
+  max-width: 76ch;
+}
+
+@media (min-width: 1000px) {
+  .tries {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .tries li + li {
+    border-block-start: 0;
+    border-inline-start: var(--rule);
+  }
+
+  .tries a {
+    height: 100%;
+  }
+
+  .screen {
+    display: block;
+    height: clamp(560px, 82vh, 800px);
+  }
+
+  .screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 0 0;
+  }
+
+  .demo-notes {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+/* Three copies */
+
+.copies {
+  padding-block-end: 0;
+}
+
+.copies .intro {
+  color: #c9d0ff;
+}
+
+.sheets {
+  display: grid;
+  margin-block-start: 48px;
+}
+
+.sheets .sheet {
+  display: flex;
+  flex-direction: column;
+  padding: 40px var(--side) 0;
+}
+
+.sheets .sheet:nth-child(2) {
+  background: var(--yellow);
+}
+
+.sheets .sheet:nth-child(3) {
+  background: var(--pink);
+}
+
+.sheets p {
+  max-width: 40ch;
+  margin-block-start: 8px;
+}
+
+.sheets .cut {
+  margin-block-start: 12px;
+}
+
+.sheets img {
+  width: 100%;
+  max-width: 460px;
+}
+
+@media (min-width: 600px) and (max-width: 859px) {
+  .sheets .sheet {
+    display: grid;
+    grid-template: auto auto 1fr / 1fr minmax(0, 1.3fr);
+    column-gap: 36px;
+  }
+
+  .sheets .cut {
+    grid-area: 1 / 2 / span 3;
+    margin-block-start: 0;
+  }
+}
+
+@media (min-width: 860px) {
+  .copies {
+    container-type: inline-size;
+  }
+
+  /* The outer sheets run to the edge of the screen, and their text stays in line with the page. */
+  .sheets {
+    --edge: max(var(--side), (100cqw - var(--wide)) / 2);
+    --pad: clamp(18px, 2.4cqw, 36px);
+    --text-width: calc((100cqw - 2 * var(--edge) - 4 * var(--pad)) / 3);
+    grid-template-columns: calc(var(--edge) + var(--text-width) + var(--pad)) calc(var(--text-width) + 2 * var(--pad)) 1fr;
+  }
+
+  .sheets .sheet {
+    padding-inline: var(--pad);
+  }
+
+  .sheets .sheet:first-child {
+    padding-inline-start: var(--edge);
+  }
+
+  .sheets .sheet:last-child {
+    padding-inline-end: var(--edge);
+  }
+
+  .sheets .sheet:nth-child(2) {
+    margin-block-start: 36px;
+  }
+
+  .sheets .sheet:nth-child(3) {
+    margin-block-start: 72px;
+  }
+
+  /* The paper goes on below the edge, so the picture is cut there. */
+  .sheets .cut {
+    position: relative;
+    flex: 1 0 min(24cqw, 345px);
+    overflow: hidden;
+  }
+
+  .sheets img {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+  }
+}
+
+/* Other work, laid out like the boxes of a printed form */
+
+.grid {
+  display: grid;
+  margin-block-start: 44px;
+  border: var(--rule);
+}
+
+.grid > * {
+  padding: 24px clamp(20px, 2.2vw, 32px) 28px;
+}
+
+.grid > * + * {
+  border-block-start: var(--rule);
+}
+
+.grid p {
+  margin-block-start: 8px;
+}
+
+.chain {
+  display: grid;
+  gap: 32px;
+  margin-block-start: 22px;
+}
+
+.chain li {
+  position: relative;
+}
+
+.chain li + li::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -25px;
+  inset-inline-start: 22px;
+  width: 22px;
+  height: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 18' fill='none' stroke='%2314249c' stroke-width='2'%3E%3Cpath d='M0 9h20M12.5 1.5 20 9l-7.5 7.5'/%3E%3C/svg%3E") no-repeat;
+  rotate: 90deg;
+}
+
+.chain .sheet {
+  height: 100%;
+  padding: 20px 20px 18px;
+  background: var(--yellow);
+  line-height: 1.45;
+}
+
+.chain li:nth-child(2) .sheet {
+  background: var(--pink);
+}
+
+.chain b {
+  display: block;
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+.website {
+  display: grid;
+  gap: 16px clamp(28px, 4vw, 56px);
+  margin-block-start: 28px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.website img {
+  width: 100%;
+  border: var(--rule);
+}
+
+.website b {
+  display: block;
+  margin-block-end: 4px;
+  color: var(--ink);
+  font-size: 1.3125rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+}
+
+.website:hover b {
+  text-decoration-thickness: 3px;
+}
+
+.subtitle {
+  margin-block-start: 72px;
+}
+
+@media (min-width: 700px) {
+  .website {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+}
+
+@media (min-width: 860px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grid > * + * {
+    border-block-start: 0;
+    border-inline-start: var(--rule);
+  }
+
+  .grid > .full {
+    grid-column: 1 / -1;
+    border-block-start: var(--rule);
+    border-inline-start: 0;
+  }
+
+  .chain {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+  }
+
+  .chain li + li::before {
+    inset-block-start: calc(50% - 9px);
+    inset-inline-start: -31px;
+    rotate: 0deg;
+  }
+
+  [dir="rtl"] .chain li + li::before {
+    rotate: 180deg;
+  }
+}
+
+/* How we would work */
+
+.process {
+  display: grid;
+  gap: 36px clamp(24px, 3vw, 44px);
+  margin-block-start: 48px;
+  counter-reset: step;
+}
+
+.process li {
+  padding-block-start: 16px;
+  border-block-start: var(--rule);
+  counter-increment: step;
+}
+
+.process li::before {
+  content: counter(step);
+  display: block;
+  color: var(--ink);
+  font-size: 2.75rem;
+  font-weight: 680;
+  font-stretch: 85%;
+  line-height: 1;
+}
+
+.process h3 {
+  margin-block: 14px 8px;
+}
+
+@media (min-width: 640px) {
+  .process {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1060px) {
+  .process {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* About: the pink third copy is the background, so this form only needs a yellow one. */
+
+.about {
+  display: grid;
+  gap: 48px clamp(40px, 6vw, 96px);
+}
+
+.about > :first-child p {
+  max-width: 60ch;
+  margin-block-start: 18px;
+  font-size: 1.125rem;
+}
+
+.about .stack {
+  max-width: 560px;
+  margin-block: 0 var(--step);
+  margin-inline: 0 var(--step);
+}
+
+.signature {
+  display: block;
+  width: 100%;
+  max-width: 170px;
+  height: auto;
+  margin-block-start: 4px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (min-width: 900px) {
+  .about {
+    grid-template-columns: minmax(0, 1fr) clamp(390px, 40vw, 520px);
+    align-items: center;
+  }
+}
+
+/* Contact and the end of the page */
+
+.contact .wrap {
+  display: grid;
+  gap: 56px clamp(40px, 6vw, 96px);
+}
+
+.contact .intro {
+  color: #e9ecff;
+}
+
+.address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  margin-block-start: 30px;
+  font-size: clamp(1.1875rem, 0.9rem + 1.3vw, 1.5rem);
+}
+
+.address a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--white);
+  font-weight: 620;
+  gap: 0.35em;
+}
+
+.copy-button {
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 1rem;
+}
+
+.contact .stack {
+  margin-block-start: 0;
+  margin-inline-start: 0;
+}
+
+.contact .form {
+  display: grid;
+  gap: 20px;
+  padding-block: 36px 28px;
+}
+
+.contact label {
+  display: block;
+  font-weight: 620;
+}
+
+.contact label small {
+  display: block;
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.contact :is(input, textarea) {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 2px;
+  border: 0;
+  border-block-end: var(--rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 1.0625rem;
+}
+
+/* Ruled lines to write on */
+.contact textarea {
+  --line: 2.1rem;
+  height: calc(3 * var(--line));
+  padding-block: 0;
+  background: repeating-linear-gradient(#0000 0 calc(var(--line) - 1px), #b9c0ee calc(var(--line) - 1px) var(--line)) local;
+  line-height: var(--line);
+  resize: vertical;
+}
+
+.contact :is(input, textarea):focus-visible,
+.contact .form .button:focus-visible {
+  outline-color: var(--ink);
+  outline-offset: 2px;
+}
+
+.contact .form .buttons {
+  margin-block-start: 4px;
+}
+
+.contact .form .main {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--white);
+}
+
+@media (min-width: 960px) {
+  .contact .wrap {
+    grid-template-columns: minmax(0, 1fr) clamp(420px, 44vw, 560px);
+    align-items: start;
+  }
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 28px;
+  padding-block: 20px 36px;
+  border-block-start: 1.5px solid #5a68cf;
+  color: #c9d0ff;
+  font-size: 0.9375rem;
+}
+
+.bottom a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.bottom p {
+  display: flex;
+  align-items: center;
+}
+
+/* Arabic letters need more room and no tightening. */
+
+:lang(ar) {
+  --title: 100%;
+}
+
+html:lang(ar) body {
+  font-family: Alexandria, Archivo, "Segoe UI", Tahoma, sans-serif;
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+html:lang(ar) :is(h1, h2, h3, .form-title, .top .name) {
+  letter-spacing: 0;
+}
+
+html:lang(ar) h1 {
+  font-size: clamp(2.125rem, 1.2rem + 3.4vw, 3.25rem);
+  line-height: 1.36;
+}
+
+@media (min-width: 1000px) {
+  html:lang(ar) h1 {
+    font-size: clamp(2.375rem, 3.62vw, 3.25rem);
+  }
+}
+
+html:lang(ar) h2 {
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  line-height: 1.5;
+}
+
+html:lang(ar) h3 {
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+/* The line under a link stays clear of the dots and tails below the letters. */
+html:lang(ar) :is(a, .tries b, .website b),
+[lang="ar"]:not(html) {
+  text-underline-offset: 0.42em;
+}
+
+html:lang(ar) [lang="en"] {
+  text-underline-offset: 0.2em;
+}
+
+[lang="ar"]:not(html) {
+  font-family: Alexandria, "Segoe UI", Tahoma, sans-serif;
+}
+
+[lang="en"]:not(html) {
+  font-family: Archivo, "Segoe UI", Arial, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
