@@ -28,6 +28,8 @@
   --yellow: #ffe873;
   --pink: #ffc2cf;
   --red: #c8102e;
+  --tint: #e4e8ff;
+  --line: #b9c0ee;
 
   --rule: 1.5px solid var(--ink);
   --side: clamp(20px, 4.6vw, 64px);
@@ -116,7 +118,10 @@ h3 {
   line-height: 1.2;
 }
 
-p {
+p,
+li,
+dd,
+figcaption {
   text-wrap: pretty;
 }
 
@@ -168,6 +173,16 @@ p {
   translate: 0 0;
 }
 
+/* Read out by screen readers, not shown */
+.unseen {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Buttons and links */
 
 .button {
@@ -204,9 +219,8 @@ p {
 }
 
 .more {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
+  display: inline-block;
+  padding-block: 9px;
   color: var(--ink);
   font-weight: 620;
 }
@@ -267,17 +281,22 @@ p {
   gap: 28px;
 }
 
+.top nav a {
+  padding-inline: 5px;
+  margin-inline: -5px;
+}
+
 @media (min-width: 860px) {
   .top nav {
     display: flex;
   }
 }
 
-/* First screen: a message turns into an invoice */
+/* First screen: a receipt turns into a row of a table */
 
 .hero {
   display: grid;
-  gap: 56px;
+  gap: 48px;
   padding-block: 28px 72px;
 }
 
@@ -287,7 +306,7 @@ p {
 }
 
 .hero .who {
-  max-width: 44ch;
+  max-width: 58ch;
   margin-block-start: 28px;
   font-size: 1rem;
   color: #c9d0ff;
@@ -295,40 +314,15 @@ p {
 
 @media (min-width: 1000px) {
   .hero {
-    grid-template-columns: minmax(0, 1fr) minmax(0, clamp(440px, 46vw, 580px));
+    grid-template-columns: minmax(0, 1fr) minmax(0, clamp(460px, 47vw, 600px));
     align-items: center;
-    gap: clamp(40px, 5.5vw, 88px);
-    padding-block: 20px 88px;
+    gap: clamp(36px, 4.6vw, 72px);
+    padding-block: 20px 80px;
   }
 
   h1 {
     font-size: clamp(2.75rem, 4.17vw, 3.75rem);
   }
-}
-
-.case {
-  min-width: 0;
-}
-
-.message {
-  position: relative;
-  z-index: 1;
-  max-width: 440px;
-  padding: 14px 18px 16px;
-  border: var(--rule);
-  border-radius: 3px 16px 16px;
-  background: var(--white);
-  color: var(--text);
-  line-height: 1.65;
-}
-
-[dir="rtl"] .message {
-  border-radius: 16px 3px 16px 16px;
-}
-
-.message .from {
-  color: var(--ink);
-  font-size: 0.875rem;
 }
 
 mark {
@@ -340,15 +334,35 @@ mark {
   box-decoration-break: clone;
 }
 
-[dir="rtl"] mark {
+/* A picture of a paper, with a mark on every detail that was found */
+.page {
+  position: relative;
+  filter: drop-shadow(0 1px 1px #0e1a7538) drop-shadow(0 7px 12px #0e1a752b);
+}
+
+.page img {
+  width: 100%;
+}
+
+.page i {
+  position: absolute;
+  background: linear-gradient(var(--yellow) 0 0) 0 0 / 100% 100% no-repeat;
+  mix-blend-mode: multiply;
+}
+
+.page i.odd {
+  background-image: linear-gradient(#ff9db1 0 0);
+}
+
+[dir="rtl"] :is(mark, .page i) {
   background-position: 100% 0;
 }
 
 .stack {
   --step: 14px;
   position: relative;
-  margin-block: -26px calc(2 * var(--step));
-  margin-inline: 24px calc(2 * var(--step));
+  margin-block-end: calc(2 * var(--step));
+  margin-inline-end: calc(2 * var(--step));
 }
 
 .stack > .copy {
@@ -376,7 +390,7 @@ mark {
 
 .form {
   position: relative;
-  padding: 48px 20px 22px;
+  padding: 40px 20px 22px;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
@@ -387,13 +401,14 @@ mark {
   align-items: baseline;
   justify-content: space-between;
   gap: 0 16px;
+  color: var(--ink);
   font-size: 1.5rem;
   font-weight: 680;
   font-stretch: var(--title);
   line-height: 1.3;
 }
 
-.form-title span {
+.form-title > span {
   color: var(--red);
   font-size: 1.0625rem;
   font-weight: 560;
@@ -402,21 +417,18 @@ mark {
 
 .boxes {
   display: grid;
+  overflow: hidden;
   grid-template-columns: 1fr 1fr;
   margin-block: 12px 10px;
   border: var(--rule);
 }
 
+/* Every box draws its own two lines. Those at the edge slide under the frame, so wide boxes can stand anywhere. */
 .boxes > div {
+  margin-block-start: -1.5px;
+  margin-inline-start: -1.5px;
   padding: 7px 12px 9px;
   border-block-start: var(--rule);
-}
-
-.boxes > div:nth-child(-n + 2) {
-  border-block-start: 0;
-}
-
-.boxes > div:nth-child(even) {
   border-inline-start: var(--rule);
 }
 
@@ -427,7 +439,6 @@ dt {
 
 .boxes > div.wide {
   grid-column: 1 / -1;
-  border-inline-start: 0;
 }
 
 .boxes dd {
@@ -436,125 +447,172 @@ dt {
   line-height: 1.35;
 }
 
-.lines {
-  width: 100%;
-  border-collapse: collapse;
-  color: var(--text);
-  font-size: 0.9375rem;
-  line-height: 1.35;
+/* The receipt lies on the table. On a phone it comes first, and the table covers its end. */
+
+.case {
+  min-width: 0;
 }
 
-.lines th,
-.lines td {
-  padding-block: 7px;
-  border-block-end: 1px solid #b9c0ee;
+.slip {
+  width: 60%;
+  max-width: 240px;
+  margin-inline: auto;
+  rotate: -3deg;
+}
+
+[dir="rtl"] .slip {
+  rotate: 3deg;
+}
+
+.case .stack {
+  margin-block-start: -76px;
+}
+
+.lines {
+  width: 100%;
+  margin-block-start: 10px;
+  border-collapse: collapse;
+  border-block-start: var(--rule);
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+
+.lines > tbody > tr > * {
+  padding: 9px 8px;
+  border-block-end: 1px solid var(--line);
   font-weight: 400;
   text-align: start;
   vertical-align: baseline;
 }
 
-.lines td:nth-child(n + 2) {
-  padding-inline-start: 10px;
+.lines > tbody > tr > td {
   text-align: end;
   white-space: nowrap;
 }
 
-.lines .total > * {
-  padding-block: 11px 4px;
-  border: 0;
-  border-block-start: var(--rule);
-  color: var(--ink);
-  font-size: 1.3125rem;
-  font-weight: 700;
-  font-stretch: 92%;
+.lines small {
+  display: block;
+  margin-block-start: 2px;
+  font-size: 0.8125rem;
 }
 
-.lines .deposit > * {
-  padding-block: 0;
-  border: 0;
+.lines .odd > * {
+  background: var(--pink);
 }
 
 .case figcaption {
-  max-width: 54ch;
-  margin-block-start: 50px;
-  margin-inline-start: 24px;
+  max-width: 62ch;
+  margin-block-start: 48px;
   color: #c9d0ff;
   font-size: 0.9375rem;
   line-height: 1.5;
 }
 
-/* On a phone the message covers the torn edges completely. Otherwise one hole peeks out like a stain. */
-@media (max-width: 559px) {
-  .case .stack {
-    margin-block-start: -52px;
+@media (max-width: 359px) {
+  .stack {
+    --step: 10px;
   }
 
-  .case .form {
-    padding-block-start: 74px;
+  .form {
+    padding-inline: 14px;
   }
-}
 
-@media (max-width: 389px) {
   .lines {
     font-size: 0.875rem;
   }
 
-  .lines td:nth-child(n + 2) {
-    padding-inline-start: 8px;
-  }
-}
-
-@media (max-width: 359px) {
-  .stack {
-    --step: 10px;
-    margin-inline-start: 8px;
+  .lines > tbody > tr > * {
+    padding-inline: 5px;
   }
 
-  .form {
-    padding-inline: 16px;
+  .desk .tray a {
+    padding-inline: 2px;
+    font-size: 0.875rem;
   }
 
-  .lines {
-    font-size: 0.8125rem;
+  .desk .tray b {
+    font-size: 0.9375rem;
+  }
+
+  .desk .book {
+    padding-inline: 12px;
   }
 }
 
 @media (min-width: 560px) {
   .stack {
-    --step: 20px;
-    margin-inline-start: 64px;
+    --step: 18px;
   }
 
   .form {
-    padding: 56px 32px 28px;
+    padding: 48px 28px 26px;
+  }
+
+  .case {
+    display: grid;
+    grid-template-columns: clamp(168px, 36%, 212px) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .slip {
+    z-index: 1;
+    width: 100%;
+  }
+
+  .case .stack {
+    margin-block-start: 0;
+    margin-inline-start: -28px;
+  }
+
+  .case .form {
+    padding-inline: 46px 18px;
   }
 
   .case figcaption {
-    margin-inline-start: 64px;
+    grid-column: 1 / -1;
+    margin-block-start: 34px;
   }
 }
 
-/* The message is read, the form fills in, the copies slide out. It all happens once. */
+/* The receipt is read, the table fills in, the copies slide out. It all happens once. */
 
 @media (prefers-reduced-motion: no-preference) {
-  .case mark {
+  .case .page i,
+  .live .on .page i {
     animation: sweep 0.3s both ease-out;
     animation-delay: calc(0.5s + var(--n, 0) * 0.24s);
   }
 
-  .boxes mark,
-  .lines tr {
+  .live .on .page i {
+    animation-delay: calc(0.1s + var(--n, 0) * 0.24s);
+  }
+
+  .case .lines tr {
     animation: write 0.3s both ease-out;
     animation-delay: calc(0.66s + var(--n, 0) * 0.24s);
   }
 
-  .lines mark {
-    animation: none;
-  }
-
-  .copy {
+  .case .copy {
     animation: slide 0.5s both cubic-bezier(0.2, 0.8, 0.2, 1);
     animation-delay: 2.9s;
+  }
+
+  .book .new > td,
+  .book .new + .why > td {
+    animation: write 0.3s both ease-out;
+    animation-delay: calc(0.25s + var(--n, 0) * 0.24s);
+  }
+
+  .book .new > :is(.date, .what) { --n: 1; }
+  .book .new > .kind { --n: 2; }
+  .book .new > :is(.sum, .money) { --n: 3; }
+  .book .new > .check,
+  .book .new + .why > td { --n: 4; }
+
+  .book .new.odd,
+  .book .new.odd + .why {
+    animation: flag 0.3s 1.2s both ease-out;
   }
 }
 
@@ -576,12 +634,750 @@ dt {
   }
 }
 
-/* The working demo */
+@keyframes flag {
+  from {
+    background-color: transparent;
+  }
+}
+
+/* Demo 1: six documents become one table */
+
+.desk {
+  background: var(--tint);
+}
+
+.papers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px clamp(28px, 3.4vw, 48px);
+  margin-block-start: 40px;
+}
+
+.tray {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: var(--rule);
+}
+
+.tray li:not(:nth-child(3n + 1)) {
+  border-inline-start: var(--rule);
+}
+
+.tray li:nth-child(n + 4) {
+  border-block-start: var(--rule);
+}
+
+.tray a {
+  display: grid;
+  grid-template-rows: 96px auto;
+  place-items: center;
+  gap: 10px;
+  height: 100%;
+  padding: 14px 6px 12px;
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+}
+
+.tray img {
+  width: auto;
+  max-width: 82px;
+  max-height: 100%;
+  filter: drop-shadow(0 2px 3px #0e1a7540);
+  rotate: -2deg;
+}
+
+.tray li:nth-child(even) img {
+  rotate: 2deg;
+}
+
+.tray a:hover img {
+  translate: 0 -4px;
+}
+
+.tray b {
+  display: block;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+}
+
+.tray a:hover b {
+  text-decoration-thickness: 3px;
+}
+
+.tray a[aria-current] {
+  background: var(--yellow);
+}
+
+.tray a:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Without JavaScript all six papers are shown next to each other. */
+.reader {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 40px 32px;
+  align-content: start;
+}
+
+.paper .page {
+  max-width: 440px;
+  margin-inline: auto;
+}
+
+.paper.narrow .page {
+  width: 72%;
+  rotate: -1.5deg;
+}
+
+/* On a phone the paper and its result fit on the screen together. */
+@media (max-width: 559px) {
+  #paper-2 .page {
+    width: 88%;
+  }
+}
+
+#paper-4 .page {
+  rotate: 1deg;
+}
+
+#paper-5 .page {
+  rotate: -0.6deg;
+}
+
+.paper figcaption {
+  max-width: 440px;
+  margin: 24px auto 0;
+  line-height: 1.5;
+}
+
+.live .reader {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* What became of the paper, where the table stands further down */
+.outcome {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 2px 14px;
+  max-width: 440px;
+  margin: 18px auto 0;
+  padding: 11px 14px 12px;
+  background: var(--white);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.outcome.odd {
+  background: var(--pink);
+}
+
+.outcome a {
+  color: var(--ink);
+}
+
+/* The whole line can be tapped. */
+.outcome a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.outcome b {
+  font-weight: 620;
+  text-align: end;
+}
+
+.outcome small {
+  grid-column: 1 / -1;
+  font-size: 1rem;
+}
+
+.live .paper:not(.on),
+.live .paper:not(.read) .page i {
+  display: none;
+}
+
+.raw {
+  max-width: 440px;
+  margin: 6px auto 0;
+}
+
+.raw summary {
+  display: inline-block;
+  padding-block: 9px;
+  color: var(--ink);
+  font-weight: 560;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1.5px;
+  cursor: pointer;
+}
+
+.raw summary:hover {
+  text-decoration-thickness: 3px;
+}
+
+.raw pre {
+  overflow: auto;
+  max-height: 260px;
+  padding: 14px 16px;
+  background: var(--white);
+  font: 0.8125rem/1.55 Consolas, Menlo, monospace;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.book {
+  container-type: inline-size;
+  align-self: start;
+  padding: 44px clamp(16px, 2vw, 26px) 26px;
+}
+
+.book table {
+  width: 100%;
+  margin-block-start: 12px;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+.book th {
+  color: var(--ink);
+  font-weight: 560;
+  text-align: start;
+}
+
+.book thead th {
+  padding: 6px 7px;
+  border-block: var(--rule);
+  font-size: 0.8125rem;
+}
+
+.book td {
+  padding: 12px 7px;
+  border-block-end: 1px solid var(--line);
+  vertical-align: baseline;
+}
+
+.book :is(.date, .sum, .money, .check) {
+  white-space: nowrap;
+}
+
+.book .sum {
+  padding-inline-end: 0;
+  text-align: right;
+}
+
+.book .money {
+  padding-inline-start: 5px;
+}
+
+.book td.no {
+  width: 40px;
+  padding: 0;
+}
+
+.book .no a {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  min-height: 45px;
+  color: var(--ink);
+}
+
+.book .no a:focus-visible {
+  outline-offset: -4px;
+}
+
+.book [aria-current] .no a {
+  background: var(--yellow);
+  font-weight: 680;
+}
+
+.book :is(.odd, .keep, .drop):not(.why) > td {
+  border-block-end-color: transparent;
+}
+
+.book .odd {
+  background: var(--pink);
+}
+
+.book .check {
+  font-weight: 620;
+}
+
+.book .drop:not(.why) > td:not(.no, .check) {
+  color: #666d9a;
+  text-decoration: line-through;
+}
+
+.book .why td {
+  padding-block: 0 14px;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-start: 10px;
+}
+
+.choices .button {
+  min-height: 44px;
+  padding: 8px 16px;
+  color: var(--ink);
+}
+
+.choices [aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--white);
+}
+
+.book tfoot :is(th, td) {
+  padding: 12px 7px 0;
+  border: 0;
+  color: var(--ink);
+  font-weight: 680;
+}
+
+.book tfoot tr + tr > * {
+  padding-block-start: 2px;
+}
+
+.state {
+  margin-block-start: 20px;
+  color: var(--ink);
+}
+
+.book > .buttons {
+  margin-block-start: 14px;
+}
+
+.book > .buttons .button {
+  color: var(--ink);
+}
+
+.book > .buttons .button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.others {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-block-start: 22px;
+  border: var(--rule);
+}
+
+.others li {
+  padding: 14px clamp(12px, 1.6vw, 20px) 16px;
+  line-height: 1.4;
+}
+
+.others li:nth-child(even) {
+  border-inline-start: var(--rule);
+}
+
+.others li:nth-child(n + 3) {
+  border-block-start: var(--rule);
+}
+
+.others b {
+  display: block;
+  color: var(--ink);
+  font-weight: 650;
+}
+
+/* A tight table gives up some of the space between its columns. */
+@container (max-width: 659px) {
+  .book :is(thead th, td, tfoot th) {
+    padding-inline: 4px;
+  }
+
+  .book .sum {
+    padding-inline-end: 0;
+  }
+}
+
+/* Where the table has too little room, every row becomes a small block. */
+@container (max-width: 599px) {
+  .book thead {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  .book :is(table, tbody, tfoot) {
+    display: block;
+  }
+
+  .book tbody {
+    border-block-start: var(--rule);
+  }
+
+  .book tr {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) auto auto;
+    row-gap: 3px;
+  }
+
+  .book :is(.blank, .fits, .why) {
+    border-block-end: 1px solid var(--line);
+  }
+
+  .book td {
+    padding: 0;
+    border: 0;
+  }
+
+  .book .blank > td:not(.no) {
+    display: none;
+  }
+
+  .book td.no {
+    grid-area: 1 / 1 / span 3;
+  }
+
+  .book .no a {
+    height: 100%;
+  }
+
+  .book .from {
+    grid-area: 1 / 2;
+    padding-block-start: 11px;
+    padding-inline: 10px 8px;
+    color: var(--ink);
+    font-weight: 620;
+  }
+
+  .book .sum {
+    grid-area: 1 / 3;
+    padding-block-start: 11px;
+  }
+
+  .book .money {
+    grid-area: 1 / 4;
+    padding-block-start: 11px;
+    padding-inline: 5px 10px;
+  }
+
+  .book .what {
+    grid-area: 2 / 2 / auto / span 3;
+    padding-inline: 10px;
+  }
+
+  .book .date {
+    grid-area: 3 / 2 / auto / span 3;
+    padding-block-end: 11px;
+    padding-inline-start: 10px;
+  }
+
+  .book .kind {
+    display: none;
+  }
+
+  .book .check {
+    grid-area: 3 / 2 / auto / span 3;
+    justify-self: end;
+    padding-inline-end: 10px;
+  }
+
+  .book .why td:last-child {
+    grid-column: 2 / -1;
+    padding: 2px 10px 14px;
+  }
+
+  .book tfoot th {
+    grid-area: 1 / 1 / auto / span 2;
+    padding-inline: 0 10px;
+  }
+
+  .book tfoot tr + tr > :is(th, .sum, .money) {
+    padding-block-start: 2px;
+  }
+
+  .book tfoot .check {
+    display: none;
+  }
+}
+
+@media (min-width: 760px) {
+  .tray {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .tray li:nth-child(n + 2) {
+    border-block-start: 0;
+    border-inline-start: var(--rule);
+  }
+}
+
+@media (min-width: 1000px) {
+  .papers.live {
+    grid-template-columns: minmax(0, 0.58fr) minmax(0, 1fr);
+  }
+
+  .papers.live .tray {
+    grid-column: 1 / -1;
+  }
+
+  /* All papers share one place, so the page does not jump between a long and a short one. */
+  .live .paper {
+    grid-area: 1 / 1;
+  }
+
+  .live .paper:not(.on) {
+    display: block;
+    visibility: hidden;
+  }
+
+  .outcome {
+    display: none;
+  }
+
+  .others {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .others li:nth-child(n + 2) {
+    border-block-start: 0;
+    border-inline-start: var(--rule);
+  }
+}
+
+/* Four kinds of work, each with something to look at */
+
+.job {
+  display: grid;
+  gap: 30px clamp(32px, 4.6vw, 68px);
+  margin-block-start: clamp(44px, 5vw, 64px);
+  padding-block-start: clamp(44px, 5vw, 64px);
+  border-block-start: var(--rule);
+}
+
+.job h3 {
+  font-size: 1.625rem;
+}
+
+.job p {
+  max-width: 56ch;
+  margin-block-start: 12px;
+}
+
+.proof {
+  container-type: inline-size;
+  align-self: center;
+  padding: clamp(20px, 3vw, 40px);
+  background: var(--tint);
+}
+
+.message {
+  position: relative;
+  padding: 14px 18px 16px;
+  border: var(--rule);
+  border-radius: 3px 16px 16px;
+  background: var(--white);
+  color: var(--text);
+  line-height: 1.65;
+}
+
+[dir="rtl"] .message {
+  border-radius: 16px 3px 16px 16px;
+}
+
+.job .message p {
+  margin-block-start: 0;
+}
+
+.message .from {
+  color: var(--ink);
+  font-size: 0.875rem;
+}
+
+.turn {
+  display: grid;
+  gap: 48px;
+}
+
+.turn .form {
+  padding: 34px 20px 14px;
+}
+
+.trio {
+  display: grid;
+}
+
+.trio .sheet {
+  overflow: hidden;
+  height: 300px;
+  padding: 22px 18px 0;
+}
+
+.trio .sheet + .sheet {
+  margin-block-start: -18px;
+}
+
+.trio .sheet:nth-child(2) {
+  background: var(--yellow);
+}
+
+.trio .sheet:nth-child(3) {
+  background: var(--pink);
+}
+
+.trio b {
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+.trio img {
+  width: 100%;
+  margin-block-start: 6px;
+}
+
+.job .caption {
+  margin-block-start: 18px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.chain {
+  display: grid;
+  gap: 32px;
+}
+
+.chain li,
+.turn .message {
+  position: relative;
+}
+
+.chain li + li::before,
+.turn .message::after {
+  content: "";
+  position: absolute;
+  inset-block-start: -25px;
+  inset-inline-start: 22px;
+  width: 22px;
+  height: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 18' fill='none' stroke='%2314249c' stroke-width='2'%3E%3Cpath d='M0 9h20M12.5 1.5 20 9l-7.5 7.5'/%3E%3C/svg%3E") no-repeat;
+  rotate: 90deg;
+}
+
+.turn .message::after {
+  inset-block-start: calc(100% + 15px);
+}
+
+.chain .sheet {
+  height: 100%;
+  padding: 20px 16px 16px;
+  font-size: 1rem;
+  line-height: 1.42;
+}
+
+.chain li:nth-child(2) .sheet {
+  background: var(--yellow);
+}
+
+.chain b {
+  display: block;
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+.site {
+  width: 100%;
+  border: var(--rule);
+}
+
+.subtitle {
+  margin-block-start: 64px;
+}
+
+/* Under each other, the last screen has nothing over its end, so it stops between two lines. */
+@container (max-width: 539px) {
+  .trio .sheet:last-child {
+    height: 324px;
+  }
+}
+
+@media (min-width: 900px) {
+  .job {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.72fr);
+    align-items: center;
+  }
+}
+
+@container (min-width: 540px) {
+  .turn {
+    grid-template-columns: 1fr 1.16fr;
+    align-items: center;
+  }
+
+  .turn .message::after {
+    inset-block-start: calc(50% - 9px);
+    inset-inline-start: calc(100% + 13px);
+    rotate: 0deg;
+  }
+
+  .trio {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .trio .sheet {
+    height: 290px;
+  }
+
+  .trio .sheet + .sheet {
+    margin-block-start: 18px;
+  }
+
+  .trio .sheet:nth-child(3) {
+    margin-block-start: 36px;
+  }
+
+  .chain {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 36px;
+  }
+
+  .chain .sheet {
+    font-size: 0.9375rem;
+  }
+
+  .chain li + li::before {
+    inset-block-start: calc(50% - 9px);
+    inset-inline-start: -29px;
+    rotate: 0deg;
+  }
+
+  [dir="rtl"] .chain li + li::before,
+  [dir="rtl"] .turn .message::after {
+    rotate: 180deg;
+  }
+}
+
+/* Demo 2: a whole system, opened inside the page */
 
 .tries {
   display: grid;
   margin-block-start: 40px;
   border: var(--rule);
+  background: var(--white);
 }
 
 .tries a {
@@ -616,6 +1412,7 @@ dt {
 }
 
 .tries a:focus-visible {
+  outline-color: var(--ink);
   outline-offset: -4px;
 }
 
@@ -623,8 +1420,6 @@ dt {
   position: relative;
   display: none;
   overflow: hidden;
-  border: var(--rule);
-  border-block-start: 0;
   background: #073c42;
 }
 
@@ -642,7 +1437,7 @@ dt {
   inset: 0;
   display: flex;
   align-items: flex-end;
-  color: var(--white);
+  color: var(--ink);
   text-decoration: none;
 }
 
@@ -652,7 +1447,7 @@ dt {
   gap: 24px;
   width: 100%;
   padding: 16px 20px;
-  background: var(--ink);
+  background: var(--white);
 }
 
 .screen .open:hover .button {
@@ -662,11 +1457,19 @@ dt {
 .demo-notes {
   display: grid;
   gap: 8px 48px;
-  margin-block-start: 22px;
+  margin-block-start: 28px;
 }
 
 .demo-notes p {
   max-width: 76ch;
+}
+
+.demo-notes p + p {
+  margin-block-start: 12px;
+}
+
+.blue .more {
+  color: var(--white);
 }
 
 @media (min-width: 1000px) {
@@ -697,238 +1500,6 @@ dt {
 
   .demo-notes {
     grid-template-columns: 1fr auto;
-  }
-}
-
-/* Three copies */
-
-.copies {
-  padding-block-end: 0;
-}
-
-.copies .intro {
-  color: #c9d0ff;
-}
-
-.sheets {
-  display: grid;
-  margin-block-start: 48px;
-}
-
-.sheets .sheet {
-  display: flex;
-  flex-direction: column;
-  padding: 40px var(--side) 0;
-}
-
-.sheets .sheet:nth-child(2) {
-  background: var(--yellow);
-}
-
-.sheets .sheet:nth-child(3) {
-  background: var(--pink);
-}
-
-.sheets p {
-  max-width: 40ch;
-  margin-block-start: 8px;
-}
-
-.sheets .cut {
-  margin-block-start: 12px;
-}
-
-.sheets img {
-  width: 100%;
-  max-width: 460px;
-}
-
-@media (min-width: 600px) and (max-width: 859px) {
-  .sheets .sheet {
-    display: grid;
-    grid-template: auto auto 1fr / 1fr minmax(0, 1.3fr);
-    column-gap: 36px;
-  }
-
-  .sheets .cut {
-    grid-area: 1 / 2 / span 3;
-    margin-block-start: 0;
-  }
-}
-
-@media (min-width: 860px) {
-  .copies {
-    container-type: inline-size;
-  }
-
-  /* The outer sheets run to the edge of the screen, and their text stays in line with the page. */
-  .sheets {
-    --edge: max(var(--side), (100cqw - var(--wide)) / 2);
-    --pad: clamp(18px, 2.4cqw, 36px);
-    --text-width: calc((100cqw - 2 * var(--edge) - 4 * var(--pad)) / 3);
-    grid-template-columns: calc(var(--edge) + var(--text-width) + var(--pad)) calc(var(--text-width) + 2 * var(--pad)) 1fr;
-  }
-
-  .sheets .sheet {
-    padding-inline: var(--pad);
-  }
-
-  .sheets .sheet:first-child {
-    padding-inline-start: var(--edge);
-  }
-
-  .sheets .sheet:last-child {
-    padding-inline-end: var(--edge);
-  }
-
-  .sheets .sheet:nth-child(2) {
-    margin-block-start: 36px;
-  }
-
-  .sheets .sheet:nth-child(3) {
-    margin-block-start: 72px;
-  }
-
-  /* The paper goes on below the edge, so the picture is cut there. */
-  .sheets .cut {
-    position: relative;
-    flex: 1 0 min(24cqw, 345px);
-    overflow: hidden;
-  }
-
-  .sheets img {
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline: 0;
-  }
-}
-
-/* Other work, laid out like the boxes of a printed form */
-
-.grid {
-  display: grid;
-  margin-block-start: 44px;
-  border: var(--rule);
-}
-
-.grid > * {
-  padding: 24px clamp(20px, 2.2vw, 32px) 28px;
-}
-
-.grid > * + * {
-  border-block-start: var(--rule);
-}
-
-.grid p {
-  margin-block-start: 8px;
-}
-
-.chain {
-  display: grid;
-  gap: 32px;
-  margin-block-start: 22px;
-}
-
-.chain li {
-  position: relative;
-}
-
-.chain li + li::before {
-  content: "";
-  position: absolute;
-  inset-block-start: -25px;
-  inset-inline-start: 22px;
-  width: 22px;
-  height: 18px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 18' fill='none' stroke='%2314249c' stroke-width='2'%3E%3Cpath d='M0 9h20M12.5 1.5 20 9l-7.5 7.5'/%3E%3C/svg%3E") no-repeat;
-  rotate: 90deg;
-}
-
-.chain .sheet {
-  height: 100%;
-  padding: 20px 20px 18px;
-  background: var(--yellow);
-  line-height: 1.45;
-}
-
-.chain li:nth-child(2) .sheet {
-  background: var(--pink);
-}
-
-.chain b {
-  display: block;
-  color: var(--ink);
-  font-size: 1.125rem;
-  font-weight: 650;
-}
-
-.website {
-  display: grid;
-  gap: 16px clamp(28px, 4vw, 56px);
-  margin-block-start: 28px;
-  color: var(--text);
-  text-decoration: none;
-}
-
-.website img {
-  width: 100%;
-  border: var(--rule);
-}
-
-.website b {
-  display: block;
-  margin-block-end: 4px;
-  color: var(--ink);
-  font-size: 1.3125rem;
-  font-weight: 650;
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-}
-
-.website:hover b {
-  text-decoration-thickness: 3px;
-}
-
-.subtitle {
-  margin-block-start: 72px;
-}
-
-@media (min-width: 700px) {
-  .website {
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-  }
-}
-
-@media (min-width: 860px) {
-  .grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .grid > * + * {
-    border-block-start: 0;
-    border-inline-start: var(--rule);
-  }
-
-  .grid > .full {
-    grid-column: 1 / -1;
-    border-block-start: var(--rule);
-    border-inline-start: 0;
-  }
-
-  .chain {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 40px;
-  }
-
-  .chain li + li::before {
-    inset-block-start: calc(50% - 9px);
-    inset-inline-start: -31px;
-    rotate: 0deg;
-  }
-
-  [dir="rtl"] .chain li + li::before {
-    rotate: 180deg;
   }
 }
 
@@ -1086,11 +1657,11 @@ dt {
 
 /* Ruled lines to write on */
 .contact textarea {
-  --line: 2.1rem;
-  height: calc(3 * var(--line));
+  --row: 2.1rem;
+  height: calc(3 * var(--row));
   padding-block: 0;
-  background: repeating-linear-gradient(#0000 0 calc(var(--line) - 1px), #b9c0ee calc(var(--line) - 1px) var(--line)) local;
-  line-height: var(--line);
+  background: repeating-linear-gradient(#0000 0 calc(var(--row) - 1px), #b9c0ee calc(var(--row) - 1px) var(--row)) local;
+  line-height: var(--row);
   resize: vertical;
 }
 
@@ -1157,7 +1728,7 @@ html:lang(ar) :is(h1, h2, h3, .form-title, .top .name) {
 
 html:lang(ar) h1 {
   font-size: clamp(2.125rem, 1.2rem + 3.4vw, 3.25rem);
-  line-height: 1.36;
+  line-height: 1.62;
 }
 
 @media (min-width: 1000px) {
@@ -1168,7 +1739,7 @@ html:lang(ar) h1 {
 
 html:lang(ar) h2 {
   font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
-  line-height: 1.5;
+  line-height: 1.72;
 }
 
 html:lang(ar) h3 {
@@ -1177,13 +1748,24 @@ html:lang(ar) h3 {
 }
 
 /* The line under a link stays clear of the dots and tails below the letters. */
-html:lang(ar) :is(a, .tries b, .website b),
+html:lang(ar) :is(a, summary, .tries b, .tray b),
 [lang="ar"]:not(html) {
   text-underline-offset: 0.42em;
 }
 
 html:lang(ar) [lang="en"] {
   text-underline-offset: 0.2em;
+}
+
+html:lang(ar) :is(.tries b, .tray b) {
+  margin-block-end: 6px;
+}
+
+/* The total stands lower on the Arabic receipt and must stay in sight. */
+@media (max-width: 559px) {
+  html:lang(ar) .case .stack {
+    margin-block-start: -46px;
+  }
 }
 
 [lang="ar"]:not(html) {
