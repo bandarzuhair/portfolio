@@ -225,6 +225,10 @@ figcaption {
   font-weight: 620;
 }
 
+.more:has(+ .more) {
+  margin-inline-end: 22px;
+}
+
 .more:hover,
 .top a:hover {
   text-decoration-thickness: 3px;
@@ -1580,6 +1584,116 @@ dt {
   .about {
     grid-template-columns: minmax(0, 1fr) clamp(390px, 40vw, 520px);
     align-items: center;
+  }
+}
+
+/* Websites page: every website is a set of three copies, like a page of a form book */
+
+.tint {
+  background: var(--tint);
+}
+
+.opening {
+  display: grid;
+  gap: 18px clamp(32px, 5vw, 80px);
+  padding-block: clamp(18px, 2.6vw, 36px) clamp(44px, 5vw, 68px);
+}
+
+.opening .intro {
+  margin-block-start: 0;
+}
+
+.website {
+  padding-block: clamp(52px, 6vw, 84px);
+}
+
+.opening + .website {
+  padding-block-start: 0;
+}
+
+.website + .website {
+  border-block-start: var(--rule);
+}
+
+.website-top {
+  display: grid;
+  gap: 12px clamp(32px, 5vw, 80px);
+}
+
+.website-top p {
+  max-width: 64ch;
+}
+
+/* All three pictures end up equally high, because each sheet grows by the shape of its picture. */
+.views {
+  --step: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block: 28px var(--step);
+}
+
+.views .sheet {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 18px 10px 10px;
+}
+
+.views .sheet:first-child {
+  flex-basis: 100%;
+}
+
+.views .sheet:nth-child(2) {
+  background: var(--yellow);
+}
+
+.views .sheet:nth-child(3) {
+  background: var(--pink);
+  translate: 0 var(--step);
+}
+
+.views figcaption {
+  margin-block-end: 8px;
+  color: var(--ink);
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.views img {
+  width: 100%;
+}
+
+@media (min-width: 700px) {
+  .views {
+    --step: 14px;
+    flex-wrap: nowrap;
+    gap: clamp(10px, 1.2vw, 16px);
+    margin-block: clamp(28px, 3.2vw, 44px) calc(2 * var(--step));
+  }
+
+  .views .sheet {
+    flex: 0.462 1 0;
+    padding: 20px 12px 12px;
+  }
+
+  .views .sheet:first-child {
+    flex: 1.6 1 0;
+  }
+
+  .views .sheet:nth-child(2) {
+    translate: 0 var(--step);
+  }
+
+  .views .sheet:nth-child(3) {
+    translate: 0 calc(2 * var(--step));
+  }
+}
+
+@media (min-width: 900px) {
+  .opening,
+  .website-top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: first baseline;
   }
 }
 
